@@ -40,4 +40,17 @@ Actions triggered by timer
   * A_RECEIVER_ON, /**> Activate radio receiver */
   Activate radio in receive mode
   * A_RECEIVER_OFF, /**> Deactivate radio receiver */
-  Take the radio out of the way
+  Take the radio out of receive mode by turning it off
+
+In addition to the actions above, a set of actions were designed to allow for simple data aggregation in the intermediate nodes of the network. These actions are triggered either by timing (T) or flow detection (FD).
+
+* A_STORE, /**> Store the value to flash memory */ Stores the value defined by the value1 parameter of the package, updating the moving average, maximum and minimum values. (FD)
+* A_RETRIEVE, /**> Retrieve the value from flash memory */ Retrieves the last value stored with the A_STORE command. Generates a packet with the retrieved value and sends it to the flow table to determine what to do with it. (T)
+* A_COMPARE, /**> Compare two values ​​and perform action */ Compares a value received in the received packet with the last value stored by the A_STORE command, the value1 parameter defines the comparison type and the action defined by the id field, stored in value2 will be the action to take if the comparison is true. (FD)
+* A_AVERAGE, /**> Calculates the average of store values ​​*/ Returns the moving average value of the values ​​stored so far. Generates a packet with the retrieved value and sends it to the flow table to determine what to do with it. (T)
+* A_MAX, /**> Find the highest stored value */ Returns the highest value among those stored so far. Generates a packet with the retrieved value and sends it to the flow table to determine what to do with it. (T)
+* A_MIN /**> Find the lowest stored value */ Returns the lowest value among those stored so far. Generates a packet with the retrieved value and sends it to the flow table to determine what to do with it. (T)
+* A_STORE_CLEAR, /**> Clear the store values ​​in flash memory */
+Clears previously stored values ​​starting a new cycle. (T)
+
+According to the needs of an application, other aggregative functions can be implemented: median, standard deviation, etc.
